@@ -51,12 +51,10 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           {post.excerpt}
         </p>
 
-        {/* Read time */}
-        {post.readTime && (
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-stone)', marginBottom: '24px' }}>
-            {post.readTime}
-          </div>
-        )}
+        {/* Date + read time */}
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-stone)', marginBottom: '24px' }}>
+          {dateStr} · {post.readTime}
+        </div>
 
         {/* PDF Download Button — prominent, near the top */}
         {post.pdfUrl && (
@@ -71,7 +69,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              Read The Full Paper Here
+              Download PDF
             </a>
           </div>
         )}
@@ -109,18 +107,9 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              Read The Full Paper Here
+              Download PDF
             </a>
           )}
-          <a
-            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://securityireland.ie/publications/' + post.slug)}&text=${encodeURIComponent(post.title)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 600, color: 'var(--color-stone)', textDecoration: 'none' }}
-          >
-            Share on Twitter
-          </a>
-          <span style={{ color: 'var(--color-rule)' }}>·</span>
           <a
             href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://securityireland.ie/publications/' + post.slug)}`}
             target="_blank"
