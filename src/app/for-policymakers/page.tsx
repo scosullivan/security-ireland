@@ -157,7 +157,7 @@ export default function ForPolicymakers() {
         <hr style={{ border: 'none', borderTop: '2px solid var(--color-terracotta)', marginBottom: '32px' }} />
 
         {/* ═══════ SECTION 1: STRATEGIC FOUNDATION ═══════ */}
-        <Expandable num="1" title="Strategic Foundation" readTime="10 papers">
+        <Expandable num="1" title="Strategic Foundation" readTime="11 papers">
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '15px', color: 'var(--color-graphite)', lineHeight: 1.75, maxWidth: '600px', marginBottom: '24px' }}>
             Ireland faces a convergence of security demands without precedent: an EU Council Presidency during the largest defence spending programme in EU history, a bilateral security architecture with the UK being operationalised for the first time, and an institutional system at a fifty-year low.
           </p>
@@ -197,6 +197,13 @@ export default function ForPolicymakers() {
             desc="Ireland&rsquo;s fuel crisis reveals the same architectural absence diagnosed across maritime, airspace, subsea, cyber, and intelligence. Six reforms that can be initiated immediately."
             href="/publications/energy-security-sixth-domain"
             pdfUrl="/pdfs/Energy_Security_Sixth_Domain.pdf"
+          />
+          <PubCard
+            title="Beyond Runways and Radar: Securing Ireland&rsquo;s Civilian Airspace"
+            type="Policy Brief"
+            desc="Ireland can detect and jam a drone at Dublin Airport, and since July 2026 the Gardaí can jam one anywhere &mdash; but nobody is designated to decide when a sighting becomes a security incident, or who leads the response once it does. Adapts the State&rsquo;s 2026 maritime-security model to close the seam, with five recommendations."
+            href="/publications/civilian-airspace-security"
+            pdfUrl="/pdfs/Civilian_Airspace_Security.pdf"
           />
           <PubCard
             title="The Crisis Management Gap"
