@@ -41,15 +41,6 @@ export default function Footer() {
             }}
           >
             <Link
-              href="https://linkedin.com/company/security-ireland"
-              style={{ color: 'var(--color-stone)' }}
-              className="hover:opacity-75 transition-opacity"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </Link>
-            <Link
               href="/feed.xml"
               style={{ color: 'var(--color-stone)' }}
               className="hover:opacity-75 transition-opacity"
@@ -57,7 +48,7 @@ export default function Footer() {
               RSS
             </Link>
             <Link
-              href="mailto:hello@securityireland.ie"
+              href="mailto:info@securityireland.ie"
               style={{ color: 'var(--color-stone)' }}
               className="hover:opacity-75 transition-opacity"
             >
