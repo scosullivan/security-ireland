@@ -1,40 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-export default function Newsletter() {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+const BEEHIIV_FORM_ID = 'd96543da-522f-4ae5-a8b6-e81eb73412b5';
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+// Props are accepted for backward compatibility with call sites that still
+// pass a custom headline/subtitle (e.g. the publication pages). The Beehiiv
+// form carries its own heading and copy, so these are intentionally ignored.
+type NewsletterProps = {
+  headline?: string;
+  subtitle?: string;
+};
 
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
+export default function Newsletter(_props: NewsletterProps = {}) {
+  const containerRef = useRef<HTMLDivElement>(null);
 
-      const data = await response.json();
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    // Guard against double-injection (React StrictMode / re-mounts).
+    if (container.querySelector('script[data-beehiiv-form]')) return;
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Subscription failed');
-      }
-
-      setSubmitted(true);
-      setEmail('');
-      setTimeout(() => setSubmitted(false), 5000);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-    } finally {
-      setLoading(false);
-    }
-  };
+    const script = document.createElement('script');
+    script.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
+    script.async = true;
+    script.setAttribute('data-beehiiv-form', BEEHIIV_FORM_ID);
+    container.appendChild(script);
+  }, []);
 
   return (
     <section
@@ -43,116 +35,9 @@ export default function Newsletter() {
       style={{ backgroundColor: 'var(--color-parchment)' }}
     >
       <div className="max-w-2xl mx-auto">
-        <h2
-          style={{
-            fontFamily: 'var(--font-serif)',
-            fontSize: '20px',
-            fontWeight: '400',
-            color: 'var(--color-ink)',
-            marginBottom: '16px',
-          }}
-        >
-          Stay informed
-        </h2>
-        <p
-          style={{
-            fontFamily: 'var(--font-serif)',
-            fontSize: '14px',
-            color: 'var(--color-graphite)',
-            marginBottom: '24px',
-            lineHeight: 1.75,
-          }}
-        >
-          Independent analysis on Irish and European security, delivered to your inbox.
-        </p>
-
-        {submitted ? (
-          <div
-            style={{
-              backgroundColor: 'var(--color-cream)',
-              borderLeftWidth: '4px',
-              borderLeftColor: 'var(--color-terracotta)',
-              padding: '1rem',
-              color: 'var(--color-graphite)',
-              fontFamily: 'var(--font-sans)',
-            }}
-          >
-            Thanks for signing up! You are now on the newsletter mailing list.
-          </div>
-        ) : error ? (
-          <div
-            style={{
-              backgroundColor: 'var(--color-cream)',
-              borderLeftWidth: '4px',
-              borderLeftColor: 'var(--color-terracotta)',
-              padding: '1rem',
-              color: 'var(--color-graphite)',
-              fontFamily: 'var(--font-sans)',
-            }}
-          >
-            {error}
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-            <input
-              type="email"
-              placeholder="your@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              disabled={loading}
-              style={{
-                flex: 1,
-                padding: '12px 0',
-                fontFamily: 'var(--font-serif)',
-                fontSize: '14px',
-                backgroundColor: 'transparent',
-                borderTop: 'none',
-                borderLeft: 'none',
-                borderRight: 'none',
-                borderBottom: '1px solid var(--color-rule)',
-                color: 'var(--color-ink)',
-                outline: 'none',
-                transition: 'border-color 0.2s',
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.borderBottomColor = 'var(--color-terracotta)';
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.borderBottomColor = 'var(--color-rule)';
-              }}
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                padding: '8px 0',
-                backgroundColor: 'transparent',
-                border: '1px solid var(--color-ink)',
-                color: 'var(--color-ink)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '11px',
-                fontWeight: 'bold',
-                letterSpacing: '1.5px',
-                textTransform: 'uppercase',
-                cursor: loading ? 'not-allowed' : 'pointer',
-                opacity: loading ? 0.7 : 1,
-                transition: 'all 0.2s',
-                minWidth: '120px',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--color-ink)';
-                e.currentTarget.style.color = 'var(--color-cream)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = 'var(--color-ink)';
-              }}
-            >
-              {loading ? 'Subscribing...' : 'Subscribe'}
-            </button>
-          </form>
-        )}
+        {/* Beehiiv subscribe form — injected client-side by loader.js.
+            The form carries its own heading and description. */}
+        <div ref={containerRef} />
       </div>
     </section>
   );
