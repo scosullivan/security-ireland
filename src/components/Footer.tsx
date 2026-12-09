@@ -41,13 +41,6 @@ export default function Footer() {
             }}
           >
             <Link
-              href="/feed.xml"
-              style={{ color: 'var(--color-stone)' }}
-              className="hover:opacity-75 transition-opacity"
-            >
-              RSS
-            </Link>
-            <Link
               href="mailto:info@securityireland.ie"
               style={{ color: 'var(--color-stone)' }}
               className="hover:opacity-75 transition-opacity"
